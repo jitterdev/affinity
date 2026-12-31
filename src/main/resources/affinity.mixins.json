@@ -122,6 +122,7 @@
     "client.MouseMixin",
     "client.MultiPhaseParametersAccessor",
     "client.MultiPhaseRenderLayerAccessor",
+    "client.NeoForgeTimePayloadMixin",
     "client.PlayerEntityRendererMixin",
     "client.RenderLayerAccessor",
     "client.RenderLayerMixin",
