@@ -1,5 +1,6 @@
 package io.wispforest.affinity.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import io.wispforest.affinity.Affinity;
@@ -20,7 +21,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -93,7 +93,7 @@ public abstract class EntityMixin implements AffinityEntityAddon {
         cir.setReturnValue(cir.getReturnValueF() * 2.5f);
     }
 
-    @ModifyVariable(method = "updateWaterState", at = @At("LOAD"))
+    @ModifyReturnValue(method = "updateWaterState", at = @At("RETURN"))
     protected boolean updateFadeState(boolean value) {
         boolean wasTouchingFade = this.affinity$touchingBleach;
         this.touchingWater |= this.affinity$touchingBleach = this.updateMovementInFluid(ARCANE_FADE, 0.014);
